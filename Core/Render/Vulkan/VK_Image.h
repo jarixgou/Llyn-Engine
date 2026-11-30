@@ -3,7 +3,7 @@
 #include <vulkan/vulkan_core.h>
 
 #include "VK_VmaAllocatorWrapper.h"
-#include "../../Vector/Vec2.h"
+#include "../../../Math/Vector/Vec2.h"
 #include "../../LlynCore.h"
 
 class VK_Image

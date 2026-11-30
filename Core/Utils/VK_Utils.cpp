@@ -3,7 +3,7 @@
 #include <assert.h>
 #include <iostream>
 
-#include "../Vector/Vec2.h"
+#include "../../Math/Vector/Vec2.h"
 #include "../Render/Vulkan/VK_Device.h"
 
 namespace Utils

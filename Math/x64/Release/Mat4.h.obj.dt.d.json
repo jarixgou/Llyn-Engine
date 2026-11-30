@@ -4,6 +4,7 @@
         "Source": "d:\\llyn engine\\math\\matrix\\mat4.h",
         "ProvidedModule": "",
         "Includes": [
+            "d:\\llyn engine\\math\\vector\\fwdvec3.h",
             "d:\\llyn engine\\math\\vector\\fwdvec4.h"
         ],
         "ImportedModules": [],

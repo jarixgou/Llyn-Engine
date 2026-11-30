@@ -7,7 +7,7 @@
 #include "BaseAssetVisitor.h"
 #include "Ressource.h"
 #include "MaterialMode.h"
-#include "../Vector/Vec3.h"
+#include "../../Math/Vector/Vec3.h"
 #include "../LlynCore.h"
 
 

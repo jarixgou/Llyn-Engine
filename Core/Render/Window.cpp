@@ -6,7 +6,7 @@
 #define GLFW_EXPOSE_NATIVE_WIN32
 #include <GLFW/glfw3native.h>
 
-#include "../Vector/Vec2.h"
+#include "../../Math/Vector/Vec2.h"
 
 Window& Window::Get()
 {

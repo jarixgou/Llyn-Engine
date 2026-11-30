@@ -4,7 +4,7 @@
 #include <vulkan/vulkan_core.h>
 
 #include "../../Asset/TextureConfig.h"
-#include "../../Vector/Vec2.h"
+#include "../../Math/Vector/Vec2.h"
 
 struct VK_TextureInfo
 {

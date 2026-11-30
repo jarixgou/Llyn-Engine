@@ -19,8 +19,7 @@
 
 #include "../Vertex.h"
 #include "../Component/MeshFIlterPooler.h"
-#include "../Vector/Vec3.h"
-#include "../Math/Math.h"
+#include "../../Math/Vector/Vec3.h"
 
 bool Model::Load(const std::string& _filePath)
 {

@@ -129,6 +129,15 @@ public:
 		return tmp;
 	}
 
+	bool operator==(const Vec4& _a) const
+	{
+		return x == _a.x && y == _a.y && z == _a.z && w == _a.w;
+	}
+	bool operator!=(const Vec4& _a)
+	{
+		return !(*this == _a);
+	}
+
 	static Vec4 One()
 	{
 		return { 1, 1, 1, 1 };

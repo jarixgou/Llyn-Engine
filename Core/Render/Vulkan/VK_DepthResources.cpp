@@ -5,7 +5,7 @@
 #include "../../Asset/TextureConfig.h"
 #include "../../Utils/VK_Utils.h"
 #include "../../Asset/Texture.h"
-#include "../../Vector/Vec2.h"
+#include "../../Math/Vector/Vec2.h"
 
 #include "../../Logger.h"
 

@@ -24,15 +24,19 @@ struct Quaternion
 	Vec3f GetEuler();
 	Vec3f SetEuler(const Vec3f& _angle);
 
+	float Length() const;
+	static float Length(const Quaternion& _a);
+
 	Quaternion Normalize() const;
+	static Quaternion Normalize(const Quaternion& _a);
 
 	static Quaternion Identity();
 
 	void SetFromToRotation(const Vec3f& _fromDirection, const Vec3f& _toDirection);
-	void SetLookRotation(const Vec3f& _view, const Vec3f& _up);
+	void SetLookRotation(const Vec3f& _forward, const Vec3f& _up);
 	void ToAngleAxis(const float& _angle, const Vec3f& _axis);
 
-	Mat4 GetMatrix();
+	Mat4 GetMatrix() const;
 
 	static float Angle(const Quaternion& _a, const Quaternion& _b);
 	static Quaternion AngleAxis(const float& _angle, const Vec3f& _axis);
@@ -41,9 +45,11 @@ struct Quaternion
 	static Quaternion FromToRotation(const Vec3f& _fromDirection, const Vec3f& _toDirection);
 	static Quaternion Inverse(const Quaternion& _a);
 	static Quaternion Lerp(const Quaternion& _a, const Quaternion& _b, const float& _t);
-	static Quaternion LookRotation(const Vec3f& _view, const Vec3f& _up);
+	static Quaternion LookRotation(const Vec3f& _forward, const Vec3f& _up);
 	static Quaternion RotateTowards(const Quaternion& _from, const Quaternion& _to, const float& _maxDegreesDelta);
 	static Quaternion Slerp(const Quaternion& _a, const Quaternion& _b, const float& _t);
 };
+
+Quaternion operator-(const Quaternion& _a);
 
 #endif

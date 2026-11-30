@@ -5,10 +5,9 @@
 #include "../LlynCore.h"
 
 #include "Ressource.h"
-#include "../Vector/FwdVec2.h"
 
 #include "TextureConfig.h"
-#include "../Vector/Vec2.h"
+#include "../../Math/Vector/Vec2.h"
 
 class Texture : public IRessource, public BaseAssetVisitor
 {

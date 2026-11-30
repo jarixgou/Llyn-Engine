@@ -5,7 +5,7 @@
 #include <vector>
 #include <vulkan/vulkan_core.h>
 
-#include "../Vector/FwdVec3.h"
+#include "../../Math/Vector/FwdVec3.h"
 
 #include "../LlynCore.h"
 

@@ -1,8 +1,10 @@
 #include "Mat4.h"
 
+#include <cstdint>
 #include <intrin.h>
 
 #include "../SSEHelper.h"
+#include "../Vector/Vec3.h"
 #include "../Vector/Vec4.h"
 
 __m128 Mat2Mul(const __m128& _a, const __m128& _b);
@@ -86,7 +88,7 @@ Mat4& Mat4::operator*=(const float& _a)
 	return *this;
 }
 
-Mat4 Mat4::operator*(const float& _a)
+Mat4 Mat4::operator*(const float& _a) const
 {
 	Mat4 tmp = *this;
 	tmp *= _a;
@@ -211,6 +213,27 @@ Mat4 Mat4::Transpose()
 	_mm_store_ps(r.m[3], _mm_movehl_ps(t3, t2)); 
 
 	return r;
+}
+
+Mat4 Mat4::Identity()
+{
+	Mat4 mat{};
+	mat.m[0][0] = 1.0f;
+	mat.m[1][1] = 1.0f;
+	mat.m[2][2] = 1.0f;
+	mat.m[3][3] = 1.0f;
+
+	return mat;
+}
+
+Mat4 Mat4::Translate(const Mat4& _m, const Vec3f& _v)
+{
+	Mat4 mat = Identity();
+	mat.m[0][3] = _v.x;
+	mat.m[1][3] = _v.y;
+	mat.m[2][3] = _v.z;
+
+	return _m * mat;
 }
 
 __m128 Mat2Mul(const __m128& _a, const __m128& _b)

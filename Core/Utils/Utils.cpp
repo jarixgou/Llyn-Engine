@@ -7,7 +7,7 @@
 #include "../Logger.h"
 #include "../ImGui/imgui.h"
 #include "../ImGui/imgui_internal.h"
-#include "../Vector/Vec3.h"
+#include "../../Math/Vector/Vec3.h"
 
 #include "../Render/Format.h"
 

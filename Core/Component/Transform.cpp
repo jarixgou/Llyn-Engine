@@ -1,13 +1,12 @@
 #include "Transform.h"
 
-#include "../Math/Math.h"
-#include "../Math/Matrix/Mat4.h"
+#include "../../Math/Matrix/Mat4.h"
 
 Mat4 Transform::GetMatrix() const
 {
-	Mat4 model = IdentityMat4();
+	Mat4 model = Mat4::Identity();
 
-	model = Translate(model, pos);
+	model = Mat4::Translate(model, pos);
 	model *= rot.GetMatrix();
 	model = Scale(model, scale);
 

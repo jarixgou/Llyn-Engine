@@ -6,7 +6,7 @@
 
 #include "../../LlynCore.h"
 
-#include "../../Vector/FwdVec2.h"
+#include "../../Math/Vector/FwdVec2.h"
 
 class VK_SwapChain
 {

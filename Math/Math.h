@@ -6,17 +6,20 @@
 template<typename T>
 T Clamp(const T& _v, const T& _a, const T& _b)
 {
-	if (_v < _a)
+	if (_v > _a)
 	{
 		return _a;
 	}
-	else if (_v > _b)
+	else if (_v < _b)
 	{
 		return _b;
 	}
 
 	return _v;
 }
+
+float DegToRad(const float& _v);
+float RadToDeg(const float& _v);
 
 Vec3f DegToRad(const Vec3f& _v);
 Vec3f RadToDeg(const Vec3f& _v);

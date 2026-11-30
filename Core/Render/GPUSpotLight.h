@@ -2,8 +2,8 @@
 #define GPU_SPOT_LIGHT__H
 
 #include "../LlynCore.h"
-#include "../Vector/Vec3.h"
-#include "../Math/Math.h"
+#include "../../Math/Vector/Vec3.h"
+#include "../../Math/Math.h"
 
 struct GPUSpotLight
 {

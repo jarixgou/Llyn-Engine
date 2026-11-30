@@ -174,16 +174,30 @@ public:
 		return sqrtf(x * x + y * y + z * z);
 	}
 
+	static float Length(const Vec3& _a)
+	{
+		return _a.Length();
+	}
+
 	float LengthSqr()
 	{
 		return x * x + y * y + z * z;
 	}
 
-	Vec3<float> Normalize()
+	void Normalize()
 	{
 		const float l = Length();
 
-		return { x / l, y / l, z / l };
+		x /= l;
+		y /= l;
+		z /= l;
+	}
+
+	static Vec3<float> Normalize(const Vec3& _a)
+	{
+		Vec3f r = _a;
+		r.Normalize();
+		return r;
 	}
 
 	static float Distance(const Vec3& _a, const Vec3 _b)
@@ -252,6 +266,12 @@ template<typename T>
 Vec3<T> operator/(const float& _a, const Vec3<T>& _b)
 {
 	return _b / _a;
+}
+
+template<typename T>
+Vec3<T> operator-(const Vec3<T>& _a)
+{
+	return { -_a.x, -_a.y, -_a.z };
 }
 
 typedef Vec3<float> Vec3f;

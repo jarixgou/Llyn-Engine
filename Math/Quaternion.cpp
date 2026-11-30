@@ -122,9 +122,34 @@ Vec3f Quaternion::SetEuler(const Vec3f& _angle)
 
 }
 
+float Quaternion::Length() const
+{
+	return sqrtf(w * w + x * x + y * y + z * z);
+}
+
+float Quaternion::Length(const Quaternion& _a)
+{
+	return _a.Length();
+}
+
 Quaternion Quaternion::Normalize() const
 {
+	const float l = sqrtf(w * w + x * x + y * y + z * z);
 
+	return { w / l, x / l, y / l, z / l };
+}
+
+Quaternion Quaternion::Normalize(const Quaternion& _a)
+{
+	const float l = _a.Length();
+
+	Quaternion quat = _a;
+	quat.w /= l;
+	quat.x /= l;
+	quat.y /= l;
+	quat.z /= l;
+
+	return quat;
 }
 
 Quaternion Quaternion::Identity()
@@ -135,10 +160,77 @@ Quaternion Quaternion::Identity()
 
 void Quaternion::SetFromToRotation(const Vec3f& _fromDirection, const Vec3f& _toDirection)
 {
+	const Vec3f u = Vec3f::Normalize(_fromDirection);
+	const Vec3f v = Vec3f::Normalize(_toDirection);
+
+	const float d = Vec3f::Dot(u, v);
+
+	// Same vector
+	if (d > 0.999999f)
+	{
+		*this = Identity();
+		return;
+	}
+
+	// Opposite vector
+	if (d < -0.999999f)
+	{
+		Vec3f axis = { 1.0f, 0.0f, 0.0f };
+		if (abs(u.x) > 0.9f)
+		{
+			axis.x = 0.0f;
+			axis.y = 1.0f;
+		}
+
+		const Vec3f ortho = Vec3f::Normalize(Vec3f::Cross(u, axis));
+		*this = { 0.0f, ortho.x, ortho.y, ortho.z };
+	}
+
+	const Vec3f c = Vec3f::Cross(u, v);
+	const Quaternion q = { 1.0f + d, c.x, c.y, c.z };
+	*this = q.Normalize();
 }
 
-void Quaternion::SetLookRotation(const Vec3f& _view, const Vec3f& _up)
+void Quaternion::SetLookRotation(const Vec3f& _forward, const Vec3f& _up)
 {
+	const Vec3f f = Vec3f::Normalize(_forward);
+	const Vec3f r = Vec3f::Cross(_up, f);
+	const Vec3f u = Vec3f::Cross(f, r);
+
+	const float trace = r.x + u.y + f.z;
+
+	if (trace > 0.0f)
+	{
+		float s = sqrtf(trace + 1.0f) * 2.0f;
+		w = 0.25f * s;
+		x = (u.z - f.y) / s;
+		y = (f.x - r.z) / s;
+		z = (r.y - u.x) / s;
+	}
+	else if (r.x > u.y && r.x > f.z)
+	{
+		const float s = sqrtf(1.0f + r.x - u.y - f.z) * 2.0f;
+		w = (u.z - f.y) / s;
+		x = 0.25f * s;
+		y = (u.x + r.y) / s;
+		z = (f.x + r.z) / s;
+	}
+	else if (u.y > f.z)
+	{
+		const float s = sqrtf(1.0f + u.y - r.x - f.z) * 2.0f;
+		w = (f.x - r.z) / s;
+		x = (u.x + r.y) / s;
+		y = 0.25f * s;
+		z = (f.y + u.z) / s;
+	}
+	else
+	{
+		const float s = sqrtf(1.0f + f.z - r.x - u.y);
+		w = (r.y - u.x) / s;
+		x = (f.x + r.x) / s;
+		y = (f.y + u.z) / s;
+		z = 0.25f * s;
+	}
 }
 
 void Quaternion::ToAngleAxis(const float& _angle, const Vec3f& _axis)
@@ -154,14 +246,46 @@ void Quaternion::ToAngleAxis(const float& _angle, const Vec3f& _axis)
 	z = _axis.z * s;
 }
 
-Mat4 Quaternion::GetMatrix()
+Mat4 Quaternion::GetMatrix() const
 {
+	const float xSqr = x * x;
+	const float ySqr = y * y;
+	const float zSqr = z * z;
 
+	const float xy = x * y;
+	const float xz = x * z;
+	const float yz = y * z;
+
+	const float wx = w * x;
+	const float wy = w * y;
+	const float wz = w * z;
+
+	Mat4 mat{};
+
+	mat.m[0][0] = 1.0f - 2.0f * (ySqr + zSqr);
+	mat.m[0][1] = 2.0f * (xy + wz);
+	mat.m[0][2] = 2.0f * (xz - wy);
+	mat.m[0][3] = 0.0f;
+
+	mat.m[1][0] = 2.0f * (xy - wz);
+	mat.m[1][1] = 1.0f - 2.0f * (xSqr + zSqr);
+	mat.m[1][2] = 2.0f * (yz + wx);
+	mat.m[1][3] = 0.0f;
+
+	mat.m[2][0] = 2.0f * (xz + wy);
+	mat.m[2][1] = 2.0f * (yz - wx);
+	mat.m[2][2] = 1.0f - 2.0f * (xSqr + ySqr);
+	mat.m[2][3] = 0.0f;
+
+	mat.m[3][0] = 0.0f;
+	mat.m[3][1] = 0.0f;
+	mat.m[3][2] = 0.0f;
+	mat.m[3][3] = 1.0f;
 }
 
 float Quaternion::Angle(const Quaternion& _a, const Quaternion& _b)
 {
-	return 2 * acosf(Dot(_a.Normalize(), _b.Normalize()));
+	return 2 * acosf(Dot(Normalize(_a), _b.Normalize(_b)));
 }
 
 Quaternion Quaternion::AngleAxis(const float& _angle, const Vec3f& _axis)
@@ -179,28 +303,107 @@ float Quaternion::Dot(const Quaternion& _a, const Quaternion& _b)
 
 Quaternion Quaternion::Euler(const Vec3f& _angle)
 {
+	Quaternion quat{};
+	quat.SetEuler(_angle);
+	return quat;
 }
 
 Quaternion Quaternion::FromToRotation(const Vec3f& _fromDirection, const Vec3f& _toDirection)
 {
+	Quaternion quat{};
+	quat.SetFromToRotation(_fromDirection, _toDirection);
+	return quat;
 }
 
 Quaternion Quaternion::Inverse(const Quaternion& _a)
 {
+	const float l = _a.Length();
+	const float lSqr = l * l;
+
+	return { _a.w / lSqr, -_a.x / lSqr, -_a.y / lSqr, -_a.z / lSqr };
 }
 
 Quaternion Quaternion::Lerp(const Quaternion& _a, const Quaternion& _b, const float& _t)
 {
+	Quaternion q{
+		_a.w + (_b.w - _a.w) * _t,
+		_a.x + (_b.x - _a.x) * _t,
+		_a.y + (_b.y - _a.y) * _t,
+		_a.z + (_b.z - _a.z) * _t,
+	};
+
+	return q.Normalize();
 }
 
-Quaternion Quaternion::LookRotation(const Vec3f& _view, const Vec3f& _up)
+Quaternion Quaternion::LookRotation(const Vec3f& _forward, const Vec3f& _up)
 {
+	Quaternion q{};
+	q.SetLookRotation(_forward, _up);
+	return q;
 }
 
 Quaternion Quaternion::RotateTowards(const Quaternion& _from, const Quaternion& _to, const float& _maxDegreesDelta)
 {
+	Quaternion target = _to;
+
+	float d = Dot(_from, _to);
+	if (d < 0.0f)
+	{
+		target = -target;
+		d = -d;
+	}
+
+	d = Clamp(d, 1.0f, -1.0f);
+	const float angle = acosf(d) * 2.0f;
+
+	const float maxRadDelta = DegToRad(_maxDegreesDelta);
+
+	if (angle <= _maxDegreesDelta || angle < 1e-6f)
+	{
+		return target;
+	}
+
+	const float t = maxRadDelta / angle;
+	return Slerp(_from, target, t);
 }
 
 Quaternion Quaternion::Slerp(const Quaternion& _a, const Quaternion& _b, const float& _t)
 {
+	Quaternion b = _b;
+	
+	float d = Dot(_a, _b);
+
+	if (d < 0.0f)
+	{
+		b = -b;
+		d = -d;
+	}
+
+	if (d > 0.999999f)
+	{
+		return Lerp(_a, b, _t);
+	}
+
+	d = Clamp(d, 1.0f, -1.0f);
+
+	const float theta0 = acosf(d);
+	const float theta = theta0 * _t;
+
+	const float sinTheta = sinf(theta);
+	const float sinTheta0 = sinf(theta0);
+
+	const float s0 = cosf(theta) - d * sinTheta / sinTheta0;
+	const float s1 = sinTheta / sinTheta0;
+
+	return {
+		s0 * _a.w + s1 * _b.w,
+		s0 * _a.x + s1 * _b.x,
+		s0 * _a.y + s1 * _b.y,
+		s0 * _a.z + s1 * _b.z,
+	};
+}
+
+Quaternion operator-(const Quaternion& _a)
+{
+	return { -_a.w, -_a.x, -_a.y, -_a.z };
 }

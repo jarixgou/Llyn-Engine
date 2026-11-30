@@ -9,7 +9,7 @@
 
 #include <string>
 
-#include "../Vector/FwdVec2.h"
+#include "../../Math/Vector/FwdVec2.h"
 
 struct GLFWwindow;
 

@@ -7,7 +7,7 @@
 #include "Engine.h"
 #include "Editor/Editor.h"
 
-#include "Vector/Vec2.h"
+#include "../Math/Vector/Vec2.h"
 
 void Application::Run()
 {

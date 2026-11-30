@@ -2,7 +2,6 @@
 #define META_DATA__H
 
 #include "../LlynCore.h"
-#include "../Vector/Vec3.h"
 
 struct MetaData
 {

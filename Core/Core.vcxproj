@@ -208,11 +208,6 @@
     <ClInclude Include="LlynCore.h" />
     <ClInclude Include="Logger.h" />
     <ClInclude Include="LuaInstance.h" />
-    <ClInclude Include="Math\Math.h" />
-    <ClInclude Include="Math\Matrix\Mat2.h" />
-    <ClInclude Include="Math\Matrix\Mat3.h" />
-    <ClInclude Include="Math\Matrix\Mat4.h" />
-    <ClInclude Include="Math\Quaternions.h" />
     <ClInclude Include="Render\Format.h" />
     <ClInclude Include="Render\GPUDirLight.h" />
     <ClInclude Include="Render\GPUMaterial.h" />
@@ -256,12 +251,6 @@
     <ClInclude Include="Utils\Utils.h" />
     <ClInclude Include="Utils\VK_Utils.h" />
     <ClInclude Include="Utils\Vulkan\VK_MemoryHelper.h" />
-    <ClInclude Include="Vector\FwdVec2.h" />
-    <ClInclude Include="Vector\FwdVec3.h" />
-    <ClInclude Include="Vector\FwdVec4.h" />
-    <ClInclude Include="Vector\Vec2.h" />
-    <ClInclude Include="Vector\Vec3.h" />
-    <ClInclude Include="Vector\Vec4.h" />
     <ClInclude Include="Vertex.h" />
     <ClInclude Include="Vma\vk_mem_alloc.h" />
     <ClInclude Include="Vma\VmaImpl.h" />
@@ -297,11 +286,6 @@
     <ClCompile Include="LlynCore.cpp" />
     <ClCompile Include="Logger.cpp" />
     <ClCompile Include="LuaInstance.cpp" />
-    <ClCompile Include="Math\Math.cpp" />
-    <ClCompile Include="Math\Matrix\Mat2.cpp" />
-    <ClCompile Include="Math\Matrix\Mat3.cpp" />
-    <ClCompile Include="Math\Matrix\Mat4.cpp" />
-    <ClCompile Include="Math\Quaternions.cpp" />
     <ClCompile Include="Render\PreviewTexture.cpp" />
     <ClCompile Include="Render\SpirvReflectWrapper.cpp" />
     <ClCompile Include="Render\Vulkan\VK_Buffer.cpp" />
@@ -333,6 +317,11 @@
     <ClCompile Include="Utils\Vulkan\VK_MemoryHelper.cpp" />
     <ClCompile Include="Vertex.cpp" />
     <ClCompile Include="Vma\VmaImpl.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Math\Math.vcxproj">
+      <Project>{b2d27a70-ae46-413d-82c6-f04c8e674852}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

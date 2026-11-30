@@ -5,7 +5,7 @@
 #include <vulkan/vulkan_core.h>
 
 #include "VK_VmaAllocatorWrapper.h"
-#include "../../Vector/FwdVec2.h"
+#include "../../../Math/Vector/FwdVec2.h"
 #include "../../LlynCore.h"
 
 struct VK_Buffer

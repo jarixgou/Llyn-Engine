@@ -10,7 +10,7 @@
 #include "../Logger.h"
 #include "../Render/Vulkan/VK_Texture.h"
 #include "../Render/Vulkan/VK_TextureInfo.h"
-#include "../Vector/Vec2.h"
+#include "../../Math/Vector/Vec2.h"
 
 Texture::~Texture()
 {

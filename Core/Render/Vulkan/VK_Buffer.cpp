@@ -3,7 +3,7 @@
 #include "VK_Device.h"
 #include "VK_FrameSync.h"
 #include "../../Utils/Vulkan/VK_MemoryHelper.h"
-#include "../../Vector/Vec2.h"
+#include "../../../Math/Vector/Vec2.h"
 
 VK_FrameSync* VK_Buffer::frameSync = nullptr;
 

@@ -5,7 +5,7 @@
 #include <vulkan/vulkan.h>
 
 #include "../Render/Vulkan/VK_Device.h"
-#include "../Vector/FwdVec2.h"
+#include "../../Math/Vector/FwdVec2.h"
 
 class VK_Device;
 

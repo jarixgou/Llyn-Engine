@@ -2,9 +2,9 @@
 #define CAMERA__H
 
 #include "Component.h"
-#include "../Vector/Vec2.h"
-#include "../Vector/Vec3.h"
-#include "../Math/Matrix/Mat4.h"
+#include "../../Math/Vector/Vec2.h"
+#include "../../Math/Vector/Vec3.h"
+#include "../../Math/Matrix/Mat4.h"
 
 struct Transform;
 

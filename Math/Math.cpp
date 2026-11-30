@@ -9,6 +9,16 @@
 constexpr float degRad = static_cast<float>(M_PI / 180.0f);
 constexpr float radDeg = static_cast<float>(180.0f/ M_PI);
 
+float DegToRad(const float& _v)
+{
+	return _v * degRad;
+}
+
+float RadToDeg(const float& _v)
+{
+	return _v * radDeg;
+}
+
 Vec3f DegToRad(const Vec3f& _v)
 {
 	return { _v.x * degRad, _v.y * degRad, _v.z * degRad };

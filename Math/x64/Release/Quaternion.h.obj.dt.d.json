@@ -1,10 +1,10 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\etudiant2\\llyn-engine\\math\\quaternion.h",
+        "Source": "d:\\llyn engine\\math\\quaternion.h",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\etudiant2\\llyn-engine\\math\\vector\\fwdvec3.h"
+            "d:\\llyn engine\\math\\vector\\fwdvec3.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

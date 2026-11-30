@@ -2,7 +2,7 @@
 #define GPU_POINT_LIGHT__H
 
 #include "../LlynCore.h"
-#include "../Vector/Vec3.h"
+#include "../../Math/Vector/Vec3.h"
 
 struct GPUPointLight
 {

@@ -4,7 +4,6 @@
 
 #include "../../Vma/VmaImpl.h"
 
-#include "../../Vector/FwdVec2.h"
 #include "../../LlynCore.h"
 
 class VK_Texture : public VK_Image

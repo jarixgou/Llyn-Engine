@@ -1,8 +1,7 @@
 #ifndef MATRICES_DATA__H
 #define MATRICES_DATA__H
 
-#include "../Math/Matrix/Mat4.h"
-#include "../Math/Matrix/Mat3.h"
+#include "../../Math/Matrix/Mat4.h"
 
 struct MatricesData
 {
