@@ -18,6 +18,8 @@ struct Quaternion
 	Quaternion& operator*=(const Quaternion& _a);
 	Quaternion operator*(const Quaternion& _a);
 
+	Vec3f operator*(const Vec3f& _a) const;
+
 	bool operator==(const Quaternion& _a) const;
 	bool operator!=(const Quaternion& _a) const;
 
@@ -27,7 +29,7 @@ struct Quaternion
 	float Length() const;
 	static float Length(const Quaternion& _a);
 
-	Quaternion Normalize() const;
+	void Normalize();
 	static Quaternion Normalize(const Quaternion& _a);
 
 	static Quaternion Identity();

@@ -9,7 +9,7 @@
 #include "../../Logger.h"
 #include "../../Asset/Texture.h"
 
-#include "../../Vector/Vec2.h"
+#include "../../Math/Vector/Vec2.h"
 
 void VK_SwapChain::Init(const VK_Instance* _instance)
 {

@@ -43,7 +43,7 @@ Mat4& Mat4::operator*=(const Mat4& _a)
 	return *this;
 }
 
-Mat4 Mat4::operator*(const Mat4& _a)
+Mat4 Mat4::operator*(const Mat4& _a) const
 {
 	Mat4 tmp = *this;
 	tmp *= _a;
@@ -215,6 +215,14 @@ Mat4 Mat4::Transpose()
 	return r;
 }
 
+Mat4 Mat4::Inverse(const Mat4& _a)
+{
+}
+
+Mat4 Mat4::Transpose(const Mat4& _a)
+{
+}
+
 Mat4 Mat4::Identity()
 {
 	Mat4 mat{};
@@ -226,12 +234,62 @@ Mat4 Mat4::Identity()
 	return mat;
 }
 
+Mat4 Mat4::Perspective(const float& _fov, const float& _ratio, const float& _near, const float& _far)
+{
+	Mat4 mat{}; 
+
+	const float t = 1.0f / tanf(_fov * 0.5f);
+
+	mat.m[0][0] = t / _ratio;
+	mat.m[1][1] = t;
+
+	mat.m[2][2] = _far - (_far - _near);
+
+	mat.m[2][3] = -(_near * _far / (_far - _near));
+	mat.m[3][2] = 1.0f;
+}
+
+Mat4 Mat4::View(const Vec3f& _position, const Vec3f& _target, const Vec3f& _worldUp)
+{
+	const Vec3f f = Vec3f::Normalize(_target - _position);
+	const Vec3f r = Vec3f::Normalize(Vec3f::Cross(f, _worldUp));
+	const Vec3f u = Vec3f::Cross(f, r);
+
+	Mat4 mat = Identity();
+	mat.m[0][0] = r.x;
+	mat.m[0][1] = r.y;
+	mat.m[0][2] = r.z;
+	mat.m[0][3] = -Vec3f::Dot(r, _position);
+
+	mat.m[1][0] = u.x;
+	mat.m[1][1] = u.y;
+	mat.m[1][2] = u.z;
+	mat.m[1][3] = -Vec3f::Dot(u, _position);
+
+	mat.m[2][0] = f.x;
+	mat.m[2][1] = f.y;
+	mat.m[2][2] = f.z;
+	mat.m[2][3] = -Vec3f::Dot(f, _position);
+
+	return mat;
+}
+
 Mat4 Mat4::Translate(const Mat4& _m, const Vec3f& _v)
 {
 	Mat4 mat = Identity();
 	mat.m[0][3] = _v.x;
 	mat.m[1][3] = _v.y;
 	mat.m[2][3] = _v.z;
+
+	return _m * mat;
+}
+
+Mat4 Mat4::Scale(const Mat4& _m, const Vec3f& _v)
+{
+	Mat4 mat = Identity();
+	mat.m[0][0] = _v.x;
+	mat.m[1][1] = _v.y;
+	mat.m[2][2] = _v.z;
 
 	return _m * mat;
 }

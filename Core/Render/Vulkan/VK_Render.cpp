@@ -32,12 +32,10 @@
 #include "../../Component/Camera.h"
 #include "../../Component/MeshFIlterPooler.h"
 #include "../../Component/Light/LightManager.h"
-#include "../../Math/Math.h"
 
-#include "../../Vector/Vec3.h"
+#include "../../Math/Vector/Vec3.h"
 
 #include "../../ImGui/imgui.h"
-#include "../../ImGui/imgui_impl_vulkan.h"
 
 VK_Render::~VK_Render()
 {
@@ -325,7 +323,7 @@ void VK_Render::Update(Scene* _scene, Camera* _camera, LightManager* _lightManag
 
 	for (size_t i = 0; i < _scene->hierarchy.size(); i++)
 	{
-		ParseEntites(_scene->ecs, &_scene->hierarchy[i], IdentityMat4(), instance, _camera);
+		ParseEntites(_scene->ecs, &_scene->hierarchy[i], Mat4::Identity(), instance, _camera);
 	}
 
 	if (m_matricesDatas.empty())
@@ -531,7 +529,7 @@ void VK_Render::ParseEntites(ECS* _ecs, const Entity* _entity, Mat4 _transformMa
 		MatricesData matrices;
 		matrices.mvp = MVP;
 		matrices.localPos = transfromMatrix;
-		matrices.normal = TransposeMat4(InverseMat4(transfromMatrix));
+		matrices.normal = Mat4::Transpose(Mat4::Inverse(transfromMatrix));
 
 		m_matricesDatas.emplace_back(matrices);
 

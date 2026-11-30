@@ -51,7 +51,7 @@ public:
 
 		return *this;
 	}
-	Vec3 operator-(const Vec3& _a)
+	Vec3 operator-(const Vec3& _a) const
 	{
 		Vec3 tmp = *this;
 		tmp -= _a;
@@ -67,7 +67,7 @@ public:
 
 		return *this;
 	}
-	Vec3 operator*(const Vec3& _a)
+	Vec3 operator*(const Vec3& _a) const
 	{
 		Vec3 tmp = *this;
 		tmp *= _a;
@@ -99,7 +99,7 @@ public:
 
 		return *this;
 	}
-	Vec3 operator*(const float& _a)
+	Vec3 operator*(const float& _a) const
 	{
 		Vec3 tmp = *this;
 		tmp *= _a;

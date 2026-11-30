@@ -8,15 +8,14 @@
 #include "../Render/Window.h"
 
 #include "Transform.h"
-#include "../Math/Math.h"
+#include "../../Math/Math.h"
 
 void Camera::Update(Transform* _transform, const float& _dt)
 {
 	GLFWwindow* window = Window::Get().GetGLFWWindow();
 
-	Quaternions quat = _transform->rot;
-	Vec3f forward = quat.GetForward();
-	Vec3f right = quat.GetRight();
+	Vec3f forward = _transform->rot * Vec3f::Forward();
+	Vec3f right = _transform->rot * Vec3f::Right();
 
 	if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
 	{
@@ -74,11 +73,11 @@ void Camera::Update(Transform* _transform, const float& _dt)
 		float appliedRotX = m_pitch - newPitch;
 		m_pitch = newPitch;
 
-		Quaternions qYaw;
-		qYaw.SetAxisAngle({ 0.0f, 1.0f, 0.0f }, DegToRad(rotY));
+		Quaternion qYaw;
+		qYaw.ToAngleAxis(rotY, Vec3f::Up());
 
-		Quaternions qPitch;
-		qPitch.SetAxisAngle({ 1.0f, 0.0f, 0.0f }, DegToRad(appliedRotX));
+		Quaternion qPitch;
+		qPitch.ToAngleAxis(appliedRotX, Vec3f::Right());
 
 		_transform->rot = qYaw * _transform->rot * qPitch;
 		_transform->rot.Normalize();
@@ -97,9 +96,9 @@ void Camera::Update(Transform* _transform, const float& _dt)
 
 void Camera::UpdateMatrices(const Transform& _transform)
 {
-	m_proj = Perspective(DegToRad(m_fov), m_size.x / m_size.y, m_near, m_far);
+	m_proj = Mat4::Perspective(DegToRad(m_fov), m_size.x / m_size.y, m_near, m_far);
 
-	Vec3f forward = _transform.rot.GetForward();
+	Vec3f forward = _transform.rot * Vec3f::Forward();
 
 	Vec3f target = {
 		_transform.pos.x + forward.x,
@@ -107,7 +106,7 @@ void Camera::UpdateMatrices(const Transform& _transform)
 		_transform.pos.z + forward.z
 	};
 
-	m_view = View(_transform.pos, target, m_up);
+	m_view = Mat4::View(_transform.pos, target, m_up);
 }
 
 Mat4 Camera::GetViewMatrix() const

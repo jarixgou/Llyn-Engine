@@ -621,16 +621,16 @@ void Model::ComputeTangent(std::vector<Vertex>& _vertices, std::vector<Index> _i
 	for (size_t i = 0; i < _vertices.size(); ++i)
 	{
 		const Vec3f& normal = _vertices[i].normal;
-		Vec3f t = tan[i] - normal * Dot(normal, tan[i]);
+		Vec3f t = tan[i] - normal * Vec3f::Dot(normal, tan[i]);
 
-		if (Dot(t, t) < 1e-12f)
+		if (Vec3f::Dot(t, t) < 1e-12f)
 		{
 			Vec3f axis = abs(normal.x) < 0.9f ? Vec3f{ 1.0f, 0.0f, 0.0f } : Vec3f{ 0.0f, 1.0f, 0.0f };
-			t = axis - normal * Dot(normal, axis);
+			t = axis - normal * Vec3f::Dot(normal, axis);
 		}
-		t = Normalize(t);
+		t = Vec3f::Normalize(t);
 
-		const float w = Dot(Cross(normal, t), bit[i]) < 0.0f ? -1.0f : 1.0f;
+		const float w = Vec3f::Dot(Vec3f::Cross(normal, t), bit[i]) < 0.0f ? -1.0f : 1.0f;
 		_vertices[i].tangent = { t.x, t.y, t.z, w };
 	}
 }

@@ -13,7 +13,7 @@
 #include "../ImGui/imgui.h"
 #include "../Utils/Utils.h"
 
-#include "../Math/Math.h"
+#include "../../Math/Math.h"
 
 void InspectorInterface::Update(Entity* _entity, ECS* _ecs)
 {

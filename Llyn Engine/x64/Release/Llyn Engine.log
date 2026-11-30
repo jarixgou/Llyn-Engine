@@ -1,2 +1,2 @@
 ﻿  main.cpp
-LINK : fatal error LNK1181: impossible d'ouvrir le fichier en entrée 'D:\Llyn Engine\x64\Release\Core.lib'
+LINK : fatal error LNK1181: impossible d'ouvrir le fichier en entrée 'C:\Users\Etudiant2\Llyn-Engine\x64\Release\Core.lib'

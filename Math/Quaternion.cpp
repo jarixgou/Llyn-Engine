@@ -58,6 +58,16 @@ Quaternion Quaternion::operator*(const Quaternion& _a)
 	return tmp;
 }
 
+
+Vec3f Quaternion::operator*(const Vec3f& _a) const
+{
+	const Vec3f q = { x, y, z };
+
+	return 2.0f * Vec3f::Dot(q, _a) * q
+		+ (w * w - Vec3f::Dot(q, q)) * _a
+		+ 2.0f * w * Vec3f::Cross(q, _a);
+}
+
 bool Quaternion::operator==(const Quaternion& _a) const
 {
 	return !(w > _a.w || w < _a.w) && !(x > _a.x || x < _a.x) && !(y > _a.y || y < _a.y) && !(z > _a.z || z < _a.z);
@@ -132,11 +142,13 @@ float Quaternion::Length(const Quaternion& _a)
 	return _a.Length();
 }
 
-Quaternion Quaternion::Normalize() const
+void Quaternion::Normalize()
 {
 	const float l = sqrtf(w * w + x * x + y * y + z * z);
-
-	return { w / l, x / l, y / l, z / l };
+	w /= l;
+	x /= l;
+	y /= l;
+	z /= l;
 }
 
 Quaternion Quaternion::Normalize(const Quaternion& _a)
@@ -188,7 +200,7 @@ void Quaternion::SetFromToRotation(const Vec3f& _fromDirection, const Vec3f& _to
 
 	const Vec3f c = Vec3f::Cross(u, v);
 	const Quaternion q = { 1.0f + d, c.x, c.y, c.z };
-	*this = q.Normalize();
+	*this = Normalize(q);
 }
 
 void Quaternion::SetLookRotation(const Vec3f& _forward, const Vec3f& _up)
@@ -332,7 +344,7 @@ Quaternion Quaternion::Lerp(const Quaternion& _a, const Quaternion& _b, const fl
 		_a.z + (_b.z - _a.z) * _t,
 	};
 
-	return q.Normalize();
+	return Normalize(q);
 }
 
 Quaternion Quaternion::LookRotation(const Vec3f& _forward, const Vec3f& _up)
