@@ -29,7 +29,7 @@ public:
 
 		return *this;
 	}
-	Vec2 operator+(const Vec2& _a)
+	Vec2 operator+(const Vec2& _a) const
 	{
 		Vec2 tmp = *this;
 		tmp += _a;
@@ -44,7 +44,7 @@ public:
 
 		return *this;
 	}
-	Vec2 operator-(const Vec2& _a)
+	Vec2 operator-(const Vec2& _a) const
 	{
 		Vec2 tmp = *this;
 		tmp -= _a;
@@ -59,7 +59,7 @@ public:
 
 		return *this;
 	}
-	Vec2 operator*(const Vec2& _a)
+	Vec2 operator*(const Vec2& _a) const
 	{
 		Vec2 tmp = *this;
 		tmp *= _a;
@@ -74,7 +74,7 @@ public:
 
 		return *this;
 	}
-	Vec2 operator/(const Vec2& _a)
+	Vec2 operator/(const Vec2& _a) const
 	{
 		Vec2 tmp = *this;
 		tmp /= _a;
@@ -89,7 +89,7 @@ public:
 
 		return *this;
 	}
-	Vec2 operator*(const float& _a)
+	Vec2 operator*(const float& _a) const
 	{
 		Vec2 tmp = *this;
 		tmp *= _a;
@@ -104,7 +104,7 @@ public:
 
 		return tmp;
 	}
-	Vec2 operator/(const float& _a)
+	Vec2 operator/(const float& _a) const
 	{
 		Vec2 tmp = *this;
 		tmp /= _a;

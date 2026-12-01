@@ -51,7 +51,7 @@ Quaternion& Quaternion::operator*=(const Quaternion& _a)
 	return *this;
 }
 
-Quaternion Quaternion::operator*(const Quaternion& _a)
+Quaternion Quaternion::operator*(const Quaternion& _a) const
 {
 	Quaternion tmp = *this;
 	tmp *= _a;
@@ -78,7 +78,7 @@ bool Quaternion::operator!=(const Quaternion& _a) const
 	return !(*this == _a);
 }
 
-Vec3f Quaternion::GetEuler()
+Vec3f Quaternion::GetEuler() const
 {
 	const __m128 q = _mm_load_ps(&w);
 
@@ -120,16 +120,26 @@ Vec3f Quaternion::GetEuler()
 	return { deg.x, deg.y, deg.z };
 }
 
-Vec3f Quaternion::SetEuler(const Vec3f& _angle)
+void Quaternion::SetEuler(const Vec3f& _angle)
 {
-	const Vec3f rad = DegToRad(_angle) / 2;
+	const Vec3f halfAngle = DegToRad(_angle) / 2;
 
-	const Vec4f cos = { cosf(rad.x),cosf(rad.y),cosf(rad.z),0.0f };
-	const Vec4f sin = { sinf(rad.x),sinf(rad.y),sinf(rad.z),0.0f };
+	const Vec3f cos = {
+		cosf(halfAngle.x),
+		cosf(halfAngle.y),
+		cosf(halfAngle.z)
+	};
 
-	const __m128 a = _mm_load_ps(&cos.x);
-	const __m128 b = _mm_load_ps(&sin.y);
+	const Vec3f sin = {
+		sinf(halfAngle.x),
+		sinf(halfAngle.y),
+		sinf(halfAngle.z)
+	};
 
+	w = cos.x * cos.y * cos.z + sin.x * sin.y * sin.z;
+	x = sin.x * cos.y * cos.z - cos.x * sin.y * sin.z;
+	y = cos.x * sin.y * cos.z + sin.x * cos.y * sin.z;
+	z = cos.x * cos.y * sin.z - sin.x * sin.y * cos.z;
 }
 
 float Quaternion::Length() const
@@ -293,6 +303,8 @@ Mat4 Quaternion::GetMatrix() const
 	mat.m[3][1] = 0.0f;
 	mat.m[3][2] = 0.0f;
 	mat.m[3][3] = 1.0f;
+
+	return mat;
 }
 
 float Quaternion::Angle(const Quaternion& _a, const Quaternion& _b)

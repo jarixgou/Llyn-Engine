@@ -8,7 +8,7 @@ Mat4 Transform::GetMatrix() const
 
 	model = Mat4::Translate(model, pos);
 	model *= rot.GetMatrix();
-	model = Scale(model, scale);
+	model = Mat4::Scale(model, scale);
 
 	return model;
 }

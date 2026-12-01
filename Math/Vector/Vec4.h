@@ -36,7 +36,7 @@ public:
 
 		return *this;
 	}
-	Vec4 operator+(const Vec4& _a)
+	Vec4 operator+(const Vec4& _a) const 
 	{
 		Vec4 tmp = *this;
 		tmp += _a;
@@ -53,7 +53,7 @@ public:
 		
 		return *this;
 	}
-	Vec4 operator-(const Vec4& _a)
+	Vec4 operator-(const Vec4& _a) const
 	{
 		Vec4 tmp = *this;
 		tmp -= _a;
@@ -70,7 +70,7 @@ public:
 
 		return *this;
 	}
-	Vec4 operator*(const Vec4& _a)
+	Vec4 operator*(const Vec4& _a) const
 	{
 		Vec4 tmp = *this;
 		tmp *= _a;
@@ -87,7 +87,7 @@ public:
 
 		return *this;
 	}
-	Vec4 operator/(const Vec4& _a)
+	Vec4 operator/(const Vec4& _a) const
 	{
 		Vec4 tmp = *this;
 		tmp /= _a;
@@ -104,7 +104,7 @@ public:
 
 		return *this;
 	}
-	Vec4 operator*(const float& _a)
+	Vec4 operator*(const float& _a) const
 	{
 		Vec4 tmp = *this;
 		tmp *= _a;
@@ -121,7 +121,7 @@ public:
 
 		return *this;
 	}
-	Vec4 operator/(const float& _a)
+	Vec4 operator/(const float& _a) const
 	{
 		Vec4 tmp = *this;
 		tmp /= _a;

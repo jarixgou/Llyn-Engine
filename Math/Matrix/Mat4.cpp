@@ -217,10 +217,16 @@ Mat4 Mat4::Transpose()
 
 Mat4 Mat4::Inverse(const Mat4& _a)
 {
+	Mat4 m = _a;
+	m.Inverse();
+	return m;
 }
 
 Mat4 Mat4::Transpose(const Mat4& _a)
 {
+	Mat4 m = _a;
+	m.Transpose();
+	return m;
 }
 
 Mat4 Mat4::Identity()
@@ -236,17 +242,19 @@ Mat4 Mat4::Identity()
 
 Mat4 Mat4::Perspective(const float& _fov, const float& _ratio, const float& _near, const float& _far)
 {
-	Mat4 mat{}; 
+	Mat4 m{}; 
 
 	const float t = 1.0f / tanf(_fov * 0.5f);
 
-	mat.m[0][0] = t / _ratio;
-	mat.m[1][1] = t;
+	m.m[0][0] = t / _ratio;
+	m.m[1][1] = t;
 
-	mat.m[2][2] = _far - (_far - _near);
+	m.m[2][2] = _far - (_far - _near);
 
-	mat.m[2][3] = -(_near * _far / (_far - _near));
-	mat.m[3][2] = 1.0f;
+	m.m[2][3] = -(_near * _far / (_far - _near));
+	m.m[3][2] = 1.0f;
+
+	return m;
 }
 
 Mat4 Mat4::View(const Vec3f& _position, const Vec3f& _target, const Vec3f& _worldUp)

@@ -1,2 +1,6 @@
-﻿  main.cpp
-LINK : fatal error LNK1181: impossible d'ouvrir le fichier en entrée 'C:\Users\Etudiant2\Llyn-Engine\x64\Release\Core.lib'
+﻿  Génération de code en cours
+  2 of 13745 functions (<0.1%) were compiled, the rest were copied from previous compilation.
+    1 functions were new in current compilation
+    156 functions had inline decision re-evaluated but remain unchanged
+  Fin de la génération du code
+  Llyn Engine.vcxproj -> D:\Llyn Engine\x64\Release\Llyn Engine.exe

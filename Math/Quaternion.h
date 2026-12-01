@@ -16,15 +16,15 @@ struct Quaternion
 	Quaternion(const float& _w, const float& _x, const float& _y, const float& _z);
 
 	Quaternion& operator*=(const Quaternion& _a);
-	Quaternion operator*(const Quaternion& _a);
+	Quaternion operator*(const Quaternion& _a) const;
 
 	Vec3f operator*(const Vec3f& _a) const;
 
 	bool operator==(const Quaternion& _a) const;
 	bool operator!=(const Quaternion& _a) const;
 
-	Vec3f GetEuler();
-	Vec3f SetEuler(const Vec3f& _angle);
+	Vec3f GetEuler() const;
+	void SetEuler(const Vec3f& _angle);
 
 	float Length() const;
 	static float Length(const Quaternion& _a);

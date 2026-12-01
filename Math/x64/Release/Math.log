@@ -1,4 +1,2 @@
-﻿  Math.cpp
-  Mat4.cpp
-  Quaternion.cpp
-  Math.vcxproj -> C:\Users\Etudiant2\Llyn-Engine\x64\Release\Math.lib
+﻿  Quaternion.cpp
+  Math.vcxproj -> D:\Llyn Engine\x64\Release\Math.lib
