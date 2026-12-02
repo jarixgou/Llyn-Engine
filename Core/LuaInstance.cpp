@@ -57,7 +57,23 @@ void LuaInstance::Init(Scene* _scene)
 		sol::meta_function::division, sol::overload(
 			[](const Vec3f& _a, const Vec3f& _b) { return _a / _b; },
 			[](const Vec3f& _a, const float& _b) { return _a / _b; }),
-		sol::meta_function::equal_to, [](const Vec3f& _a, const Vec3f& _b) { return _a == _b; }
+		sol::meta_function::equal_to, [](const Vec3f& _a, const Vec3f& _b) { return _a == _b; },
+		"One", &Vec3f::One,
+		"Zero", &Vec3f::Zero,
+		"Up", &Vec3f::Up,
+		"Down", &Vec3f::Down,
+		"Right", &Vec3f::Right,
+		"Left", &Vec3f::Left,
+		"Forward", &Vec3f::Forward,
+		"Back", &Vec3f::Back,
+		"Length", sol::overload(
+			static_cast<void (Vec3f::*)()>(&Vec3f::Normalize),
+			static_cast<Vec3f(*)(const Vec3f&)>(&Vec3f::Normalize)
+		),
+		"Normalize", sol::overload(
+			static_cast<void (Vec3f::*)()>(&Vec3f::Normalize),
+			static_cast<Vec3f(*)(const Vec3f&)>(&Vec3f::Normalize)
+		)
 	);
 }
 
