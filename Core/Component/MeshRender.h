@@ -7,12 +7,12 @@
 class MeshRender : public IComponent
 {
 private:
-	RessourceID m_materialID = 0;
+	Material* m_materialID = nullptr;
 	// TODO: Add lighting parameters
 public:
 	void SetMaterial(const std::string& _name);
 	void SetMaterial(const RessourceID& _ressourceID);
-	RessourceID GetMaterialID() const;
+	Material* GetMaterialID() const;
 };
 
 #endif

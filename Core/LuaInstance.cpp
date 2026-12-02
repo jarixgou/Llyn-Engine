@@ -24,8 +24,7 @@ void LuaInstance::Init(Scene* _scene)
 		);
 
 	RegisterComponent<MeshRender>(_scene, m_state, "MeshRender",
-			
-
+		
 	);
 
 	m_state.new_usertype<Entity>("Entity",

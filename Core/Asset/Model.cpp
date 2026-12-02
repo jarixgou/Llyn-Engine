@@ -400,8 +400,8 @@ RessourceID Model::GetMaterial(const fastgltf::Asset& _gltfAsset, const fastgltf
 	{
 		Material material{};
 
-		const RessourceID baseTextureID = GetTexture(_gltfAsset, _material.pbrData.baseColorTexture);
-		if (baseTextureID != TOMBSTONE_RESOURCE)
+		Texture* baseTextureID = GetTexture(_gltfAsset, _material.pbrData.baseColorTexture);
+		if (baseTextureID != nullptr)
 		{
 			material.SetBase(baseTextureID);
 		}
@@ -414,18 +414,18 @@ RessourceID Model::GetMaterial(const fastgltf::Asset& _gltfAsset, const fastgltf
 		{
 			material.SetMode(MaterialMode::METALLIC);
 
-			const RessourceID metallicTextureID = GetTexture(_gltfAsset, _material.pbrData.metallicRoughnessTexture);
-			material.SetMetallic(metallicTextureID);
+			Texture* metallicTexture = GetTexture(_gltfAsset, _material.pbrData.metallicRoughnessTexture);
+			material.SetMetallic(metallicTexture);
 
 			material.SetSmoothness(_material.pbrData.roughnessFactor);
 		}
 		else if (_material.specular != nullptr)
 		{
 			material.SetMode(MaterialMode::SPECULAR);
-			const RessourceID specularTextureID = GetTexture(_gltfAsset, _material.specular->specularTexture);
-			if (specularTextureID != TOMBSTONE_RESOURCE)
+			Texture* specularTexture = GetTexture(_gltfAsset, _material.specular->specularTexture);
+			if (specularTexture != nullptr)
 			{
-				material.SetSpecular(specularTextureID);
+				material.SetSpecular(specularTexture);
 			}
 			else
 			{
@@ -437,30 +437,29 @@ RessourceID Model::GetMaterial(const fastgltf::Asset& _gltfAsset, const fastgltf
 			material.SetSpecular("Core/Textures/DefaultSpecular.png");
 		}
 
-		const RessourceID emissiveTextureID = GetTexture(_gltfAsset, _material.emissiveTexture);
-		material.SetEmissive(emissiveTextureID);
-		if (emissiveTextureID != TOMBSTONE_RESOURCE)
+		Texture* emissiveTexture = GetTexture(_gltfAsset, _material.emissiveTexture);
+		material.SetEmissive(emissiveTexture);
+		if (emissiveTexture != nullptr)
 		{
 			auto emissiveFactor = _material.emissiveFactor;
 			material.SetEmissiveColor({ emissiveFactor.x(), emissiveFactor.y(), emissiveFactor.z() });
 		}
 
-		const RessourceID aoTextureID = GetTexture(_gltfAsset, _material.occlusionTexture);
-		material.SetAO(aoTextureID);
+		Texture* aoTexture = GetTexture(_gltfAsset, _material.occlusionTexture);
+		material.SetAO(aoTexture);
 
-		const RessourceID normalTextureID = GetTexture(_gltfAsset, _material.normalTexture);
-		material.SetNormal(normalTextureID);
+		Texture* normalTexture = GetTexture(_gltfAsset, _material.normalTexture);
+		material.SetNormal(normalTexture);
 
 		materialID = RessourceManager::Get().Add<Material>(materialPath, &material);
 	}
 
-
 	return materialID;
 }
 
-RessourceID Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Optional<fastgltf::TextureInfo>& _textureInfo)
+Texture* Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Optional<fastgltf::TextureInfo>& _textureInfo)
 {
-	RessourceID textureID = TOMBSTONE_RESOURCE;
+	Texture* texture = nullptr;
 
 	if (_textureInfo.has_value())
 	{
@@ -468,8 +467,8 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Opt
 		{
 			const size_t imageIndex = _asset.textures[_textureInfo.value().textureIndex].imageIndex.value();
 
-			textureID = RessourceManager::Get().GetRessourceID<Texture>(m_rootDir + std::string(_asset.images[imageIndex].name) + ".png");
-			if (textureID == TOMBSTONE_RESOURCE)
+			texture = RessourceManager::Get().GetRessource<Texture>(m_rootDir + std::string(_asset.images[imageIndex].name) + ".png");
+			if (texture == nullptr)
 			{
 				std::visit(fastgltf::visitor{
 							[](auto& _arg) {std::cout << "fallback: " << typeid(_arg).name() << std::endl;},
@@ -479,7 +478,7 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Opt
 
 								const std::string texturePath(_filePath.uri.path().begin(), _filePath.uri.path().end());
 
-								textureID = RessourceManager::Get().GetRessourceID<Texture>(m_rootDir + texturePath);
+								texture = RessourceManager::Get().GetRessource<Texture>(m_rootDir + texturePath);
 							},
 							[&](const fastgltf::sources::Vector& _vector)
 							{
@@ -494,12 +493,13 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Opt
 		}
 	}
 
-	return textureID;
+	return texture;
 }
 
-RessourceID Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Optional<fastgltf::NormalTextureInfo>& _textureInfo)
+Texture* Model::GetTexture(const fastgltf::Asset& _asset,
+                           const fastgltf::Optional<fastgltf::NormalTextureInfo>& _textureInfo)
 {
-	RessourceID textureID = TOMBSTONE_RESOURCE;
+	Texture* texture = nullptr;
 
 	if (_textureInfo.has_value())
 	{
@@ -507,8 +507,8 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Opt
 		{
 			const size_t imageIndex = _asset.textures[_textureInfo.value().textureIndex].imageIndex.value();
 
-			textureID = RessourceManager::Get().GetRessourceID<Texture>(m_rootDir + std::string(_asset.images[imageIndex].name) + ".png");
-			if (textureID == TOMBSTONE_RESOURCE)
+			texture = RessourceManager::Get().GetRessource<Texture>(m_rootDir + std::string(_asset.images[imageIndex].name) + ".png");
+			if (texture == nullptr)
 			{
 				std::visit(fastgltf::visitor{
 							[](auto& _arg) {std::cout << "fallback: " << typeid(_arg).name() << std::endl;},
@@ -518,7 +518,7 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Opt
 
 								const std::string texturePath(_filePath.uri.path().begin(), _filePath.uri.path().end());
 
-								textureID = RessourceManager::Get().GetRessourceID<Texture>(m_rootDir + texturePath);
+								texture = RessourceManager::Get().GetRessource<Texture>(m_rootDir + texturePath);
 							},
 							[&](const fastgltf::sources::Vector& _vector)
 							{
@@ -533,13 +533,13 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset, const fastgltf::Opt
 		}
 	}
 
-	return textureID;
+	return texture;
 }
 
-RessourceID Model::GetTexture(const fastgltf::Asset& _asset,
-	const fastgltf::Optional<fastgltf::OcclusionTextureInfo>& _textureInfo)
+Texture* Model::GetTexture(const fastgltf::Asset& _asset,
+                           const fastgltf::Optional<fastgltf::OcclusionTextureInfo>& _textureInfo)
 {
-	RessourceID textureID = TOMBSTONE_RESOURCE;
+	Texture* texture = nullptr;
 
 	if (_textureInfo.has_value())
 	{
@@ -547,8 +547,8 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset,
 		{
 			const size_t imageIndex = _asset.textures[_textureInfo.value().textureIndex].imageIndex.value();
 
-			textureID = RessourceManager::Get().GetRessourceID<Texture>(m_rootDir + std::string(_asset.images[imageIndex].name) + ".png");
-			if (textureID == TOMBSTONE_RESOURCE)
+			texture = RessourceManager::Get().GetRessource<Texture>(m_rootDir + std::string(_asset.images[imageIndex].name) + ".png");
+			if (texture == nullptr)
 			{
 				std::visit(fastgltf::visitor{
 							[](auto& _arg) {std::cout << "fallback: " << typeid(_arg).name() << std::endl;},
@@ -558,7 +558,7 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset,
 
 								const std::string texturePath(_filePath.uri.path().begin(), _filePath.uri.path().end());
 
-								textureID = RessourceManager::Get().GetRessourceID<Texture>(m_rootDir + texturePath);
+								texture = RessourceManager::Get().GetRessource<Texture>(m_rootDir + texturePath);
 							},
 							[&](const fastgltf::sources::Vector& _vector)
 							{
@@ -573,7 +573,7 @@ RessourceID Model::GetTexture(const fastgltf::Asset& _asset,
 		}
 	}
 
-	return textureID;
+	return texture;
 }
 
 void Model::ComputeTangent(std::vector<Vertex>& _vertices, std::vector<Index> _indices)

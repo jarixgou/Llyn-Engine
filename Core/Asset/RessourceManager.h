@@ -29,7 +29,7 @@ class RessourceManager
 {
 private:
 	RessourceManager() = default;
-	
+
 	uint32_t m_nextUniqueID = 0;
 	bool m_init = false;
 	std::vector<Texture> m_textureCaches;
@@ -59,7 +59,7 @@ public:
 
 	template<typename T>
 	T* GetRessourceByID(RessourceID _id);
-	
+
 	template<typename T>
 	std::string GetRessourceName(RessourceID _id);
 
@@ -82,10 +82,13 @@ public:
 	std::string GetFilePath(const RessourceID& _ressourceID);
 
 	template<typename T>
+	std::string GetFilePath(const T* _resource);
+
+	template<typename T>
 	void Unload(const std::string& _fileName);
 
 	template<typename T>
-	void UnloadByID(const RessourceID& _id);
+	void Unload(const RessourceID& _id);
 
 	void UnloadAll();
 };
@@ -132,7 +135,7 @@ RessourceID RessourceManager::GetRessourceID(const std::string& _filePath)
 
 		ressourceHandle.ressourcesID[_filePath] = nextID;
 		ressourceHandle.ressourcesKey[nextID] = _filePath;
-		
+
 		ressourceHandle.ressources[nextID] = newRessource;
 
 		ressourceHandle.freeIDs.pop();
@@ -254,7 +257,7 @@ std::string RessourceManager::GetRessourceName(RessourceID _id)
 	{
 		return ressourceHandler.ressourcesKey[_id];
 	}
-	
+
 	return "None";
 }
 
@@ -265,7 +268,7 @@ std::vector<std::string> RessourceManager::GetRessourcesName()
 
 	std::vector<std::string> names;
 	names.reserve(ressourceHandler.ressources.size());
-	for (auto & [name, ressource] : ressourceHandler.ressourcesID)
+	for (auto& [name, ressource] : ressourceHandler.ressourcesID)
 	{
 		names.emplace_back(name);
 	}
@@ -307,7 +310,7 @@ void RessourceManager::SetRessourceIsDirty(bool _dirty)
 	ressourceHandle.isDirty = _dirty;
 }
 
-template<typename T> 
+template<typename T>
 RessourceID RessourceManager::Add(const std::string& _filePath, T* _ressource)
 {
 	static_assert(std::is_base_of_v<IRessource, T>, "T must derive from IRessource");
@@ -374,6 +377,23 @@ std::string RessourceManager::GetFilePath(const RessourceID& _ressourceID)
 }
 
 template <typename T>
+std::string RessourceManager::GetFilePath(const T* _resource)
+{
+	static_assert(std::is_base_of_v<IRessource, T>, "T must derive from IRessource");
+
+	RessourceHandle& resourceHandle = m_ressourcesHandle[GET_TYPE_SIGNATURE(T)];
+
+	const IRessource* resource = static_cast<IRessource*>(_resource);
+
+	if (!resourceHandle.ressourcesKey.contains(resource->m_id))
+	{
+		return std::string();
+	}
+
+	return resourceHandle.ressourcesKey[resource->m_id];
+}
+
+template <typename T>
 void RessourceManager::Unload(const std::string& _filePath)
 {
 	static_assert(std::is_base_of_v<IRessource, T>, "T must derive from IRessource");
@@ -398,7 +418,7 @@ void RessourceManager::Unload(const std::string& _filePath)
 }
 
 template <typename T>
-void RessourceManager::UnloadByID(const RessourceID& _id)
+void RessourceManager::Unload(const RessourceID& _id)
 {
 	static_assert(std::is_base_of_v<IRessource, T>, "T must derive from IRessource");
 

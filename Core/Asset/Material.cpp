@@ -56,7 +56,7 @@ bool Material::Load(const std::string& _fileName)
 				if (baseKey == "Texture" && baseField.value().is_string())
 				{
 					std::string_view texturePath = baseField.value().get_string();
-					m_baseID = RessourceManager::Get().GetRessourceID<Texture>(std::string(texturePath));
+					m_baseTexture = RessourceManager::Get().GetRessource<Texture>(std::string(texturePath));
 				}
 				else if (baseKey == "Color")
 				{
@@ -88,7 +88,7 @@ bool Material::Load(const std::string& _fileName)
 				if (specularKey == "Texture" && specularField.value().is_string())
 				{
 					std::string_view texturePath = specularField.value().get_string();
-					m_specularID = RessourceManager::Get().GetRessourceID<Texture>(std::string(texturePath));
+					m_specularTexture = RessourceManager::Get().GetRessource<Texture>(std::string(texturePath));
 				}
 				else if (specularKey == "Color")
 				{
@@ -118,12 +118,12 @@ bool Material::Load(const std::string& _fileName)
 		else if (key == "NormalMap" && field.value().is_string())
 		{
 			std::string_view texturePath = field.value().get_string();
-			m_normalID = RessourceManager::Get().GetRessourceID<Texture>(std::string(texturePath));
+			m_normalTexture = RessourceManager::Get().GetRessource<Texture>(std::string(texturePath));
 		}
 		else if (key == "MetallicMap" && field.value().is_string())
 		{
 			std::string_view texturePath = field.value().get_string();
-			m_metallicID = RessourceManager::Get().GetRessourceID<Texture>(std::string(texturePath));
+			m_metallicTexture = RessourceManager::Get().GetRessource<Texture>(std::string(texturePath));
 		}
 		else if (key == "EmissiveMap")
 		{
@@ -134,7 +134,7 @@ bool Material::Load(const std::string& _fileName)
 				if (emissiveKey == "Texture" && emissiveField.value().is_string())
 				{
 					std::string_view texturePath = emissiveField.value().get_string();
-					m_emissiveID = RessourceManager::Get().GetRessourceID<Texture>(std::string(texturePath));
+					m_emissiveTexture = RessourceManager::Get().GetRessource<Texture>(std::string(texturePath));
 				}
 				else if (emissiveKey == "Color")
 				{
@@ -160,7 +160,7 @@ bool Material::Load(const std::string& _fileName)
 		else if (key == "AOMap" && field.value().is_string())
 		{
 			std::string_view texturePath = field.value().get_string();
-			m_aoID = RessourceManager::Get().GetRessourceID<Texture>(std::string(texturePath));
+			m_aoTexture = RessourceManager::Get().GetRessource<Texture>(std::string(texturePath));
 		}
 	}
 
@@ -169,14 +169,14 @@ bool Material::Load(const std::string& _fileName)
 
 void Material::Unload()
 {
-	RessourceManager::Get().UnloadByID<Texture>(m_baseID);
-	m_baseID = TOMBSTONE_RESOURCE;
+	RessourceManager::Get().Unload<Texture>(m_baseTexture->m_id);
+	m_baseTexture = nullptr;
 
-	RessourceManager::Get().UnloadByID<Texture>(m_specularID);
-	m_specularID = TOMBSTONE_RESOURCE;
+	RessourceManager::Get().Unload<Texture>(m_specularTexture->m_id);
+	m_specularTexture = nullptr;
 
-	RessourceManager::Get().UnloadByID<Texture>(m_normalID);
-	m_normalID = TOMBSTONE_RESOURCE;
+	RessourceManager::Get().Unload<Texture>(m_normalTexture->m_id);
+	m_normalTexture = nullptr;
 }
 
 bool Material::Add(const std::string& _filePath, IRessource* _ressource)
@@ -189,19 +189,19 @@ bool Material::Add(const std::string& _filePath, IRessource* _ressource)
 	Material* material = static_cast<Material*>(_ressource);
 
 	m_mode = material->GetMode();
-	m_baseID = material->GetBase();
+	m_baseTexture = material->GetBase();
 	m_baseColor = material->GetBaseColor();
 
-	m_specularID = material->GetSpecular();
+	m_specularTexture = material->GetSpecular();
 	m_specularColor = material->GetSpecularColor();
 
-	m_metallicID = material->GetMetallic();
-	m_normalID = material->GetNormal();
+	m_metallicTexture = material->GetMetallic();
+	m_normalTexture = material->GetNormal();
 
-	m_emissiveID = material->GetEmissive();
+	m_emissiveTexture = material->GetEmissive();
 	m_emissiveColor = material->GetEmissiveColor();
 
-	m_aoID = material->GetAO();
+	m_aoTexture = material->GetAO();
 
 	m_smoothness = material->GetSmoothness();
 
@@ -209,21 +209,21 @@ bool Material::Add(const std::string& _filePath, IRessource* _ressource)
 	nlohmann::json json;
 
 	json["Mode"] = static_cast<int>(m_mode);
-	json["BaseMap"]["Texture"] = RessourceManager::Get().GetFilePath<Texture>(m_baseID);
+	json["BaseMap"]["Texture"] = RessourceManager::Get().GetFilePath(m_baseTexture);
 	json["BaseMap"]["Color"] = { m_baseColor.x, m_baseColor.y, m_baseColor.z };
 
-	json["SpecularMap"]["Texture"] = RessourceManager::Get().GetFilePath<Texture>(m_specularID);
+	json["SpecularMap"]["Texture"] = RessourceManager::Get().GetFilePath(m_specularTexture);
 	json["SpecularMap"]["Color"] = { m_specularColor.x, m_specularColor.y, m_specularColor.z };
 	json["SpecularMap"]["Smoothness"] = m_smoothness;
 
-	json["MetallicMap"] = RessourceManager::Get().GetFilePath<Texture>(m_metallicID);
+	json["MetallicMap"] = RessourceManager::Get().GetFilePath(m_metallicTexture);
 
-	json["NormalMap"] = RessourceManager::Get().GetFilePath<Texture>(m_normalID);
+	json["NormalMap"] = RessourceManager::Get().GetFilePath(m_normalTexture);
 
-	json["EmissiveMap"]["Texture"] = RessourceManager::Get().GetFilePath<Texture>(m_emissiveID);
+	json["EmissiveMap"]["Texture"] = RessourceManager::Get().GetFilePath(m_emissiveTexture);
 	json["EmissiveMap"]["Color"] = { m_emissiveColor.x, m_emissiveColor.y, m_emissiveColor.z };
 
-	json["AOMap"] = RessourceManager::Get().GetFilePath<Texture>(m_aoID);
+	json["AOMap"] = RessourceManager::Get().GetFilePath(m_aoTexture);
 
 	std::ofstream file(_filePath);
 	file << json.dump(4);
@@ -234,17 +234,17 @@ bool Material::Add(const std::string& _filePath, IRessource* _ressource)
 
 void Material::SetBase(const std::string& _texturePath)
 {
-	m_baseID = RessourceManager::Get().GetRessourceID<Texture>(_texturePath);
+	m_baseTexture = RessourceManager::Get().GetRessource<Texture>(_texturePath);
 }
 
-void Material::SetBase(const RessourceID& _textureID)
+void Material::SetBase(Texture* _texture)
 {
-	m_baseID = _textureID;
+	m_baseTexture = _texture;
 }
 
-RessourceID Material::GetBase() const
+Texture* Material::GetBase() const
 {
-	return m_baseID;
+	return m_baseTexture;
 }
 
 void Material::SetBaseColor(const Vec3f& _color)
@@ -259,17 +259,17 @@ Vec3f Material::GetBaseColor() const
 
 void Material::SetSpecular(const std::string& _texturePath)
 {
-	m_specularID = RessourceManager::Get().GetRessourceID<Texture>(_texturePath);
+	m_specularTexture = RessourceManager::Get().GetRessource<Texture>(_texturePath);
 }
 
-void Material::SetSpecular(const RessourceID& _textureID)
+void Material::SetSpecular(Texture* _texture)
 {
-	m_specularID = _textureID;
+	m_specularTexture = _texture;
 }
 
-RessourceID Material::GetSpecular() const
+Texture* Material::GetSpecular()
 {
-	return m_specularID;
+	return m_specularTexture;
 }
 
 void Material::SetSpecularColor(const Vec3f& _color)
@@ -277,54 +277,54 @@ void Material::SetSpecularColor(const Vec3f& _color)
 	m_specularColor = _color;
 }
 
-Vec3f Material::GetSpecularColor() const
+Vec3f Material::GetSpecularColor()
 {
 	return m_specularColor;
 }
 
 void Material::SetMetallic(const std::string& _texturePath)
 {
-	m_metallicID = RessourceManager::Get().GetRessourceID<Texture>(_texturePath);
+	m_metallicTexture = RessourceManager::Get().GetRessource<Texture>(_texturePath);
 }
 
-void Material::SetMetallic(const RessourceID& _textureID)
+void Material::SetMetallic(Texture* _texture)
 {
-	m_metallicID = _textureID;
+	m_metallicTexture = _texture;
 }
 
-const RessourceID& Material::GetMetallic()
+Texture* Material::GetMetallic()
 {
-	return m_metallicID;
+	return m_metallicTexture;
 }
 
 void Material::SetNormal(const std::string& _texturePath)
 {
-	m_normalID = RessourceManager::Get().GetRessourceID<Texture>(_texturePath);
+	m_normalTexture = RessourceManager::Get().GetRessource<Texture>(_texturePath);
 }
 
-void Material::SetNormal(const RessourceID& _textureID)
+void Material::SetNormal(Texture* _texture)
 {
-	m_normalID = _textureID;
+	m_normalTexture = _texture;
 }
 
-RessourceID Material::GetNormal() const
+Texture* Material::GetNormal()
 {
-	return m_normalID;
+	return m_normalTexture;
 }
 
 void Material::SetEmissive(const std::string& _texturePath)
 {
-	m_emissiveID = RessourceManager::Get().GetRessourceID<Texture>(_texturePath);
+	m_emissiveTexture = RessourceManager::Get().GetRessource<Texture>(_texturePath);
 }
 
-void Material::SetEmissive(const RessourceID& _textureID)
+void Material::SetEmissive(Texture* _texture)
 {
-	m_emissiveID = _textureID;
+	m_emissiveTexture = _texture;
 }
 
-const RessourceID& Material::GetEmissive()
+Texture* Material::GetEmissive()
 {
-	return m_emissiveID;
+	return m_emissiveTexture;
 }
 
 void Material::SetEmissiveColor(const Vec3f& _color)
@@ -339,17 +339,17 @@ const Vec3f& Material::GetEmissiveColor()
 
 void Material::SetAO(const std::string& _texturePath)
 {
-	m_aoID = RessourceManager::Get().GetRessourceID<Texture>(_texturePath);
+	m_aoTexture = RessourceManager::Get().GetRessource<Texture>(_texturePath);
 }
 
-void Material::SetAO(const RessourceID& _textureID)
+void Material::SetAO(Texture* _texture)
 {
-	m_aoID = _textureID;
+	m_aoTexture = _texture;
 }
 
-const RessourceID& Material::GetAO()
+Texture* Material::GetAO()
 {
-	return m_aoID;
+	return m_aoTexture;
 }
 
 void Material::SetMode(const MaterialMode& _mode)
@@ -357,7 +357,7 @@ void Material::SetMode(const MaterialMode& _mode)
 	m_mode = _mode;
 }
 
-const MaterialMode& Material::GetMode()
+const MaterialMode& Material::GetMode() const
 {
 	return m_mode;
 }
@@ -367,7 +367,7 @@ void Material::SetSmoothness(float _smoothness)
 	m_smoothness = _smoothness;
 }
 
-float Material::GetSmoothness()
+float Material::GetSmoothness() const
 {
 	return m_smoothness;
 }
