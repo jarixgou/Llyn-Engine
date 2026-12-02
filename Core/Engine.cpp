@@ -48,7 +48,7 @@ void Engine::Init()
 
 	m_cameraEditor = new Camera;
 	m_cameraTransform = new Transform;
-	m_cameraTransform->pos.z = -10;
+	m_cameraTransform->position.z = -10;
 	m_cameraEditor->UpdateMatrices(*m_cameraTransform);
 
 	Entity entity;

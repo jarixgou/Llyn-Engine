@@ -362,7 +362,7 @@ void VK_Render::DrawEditor(Scene* _scene, Camera* _camera, Transform* _cameraTra
 
 	VK_Buffer::BeginCommandBuffer(cmdBuff, 0);
 
-	m_lightingPipeline->SetPushConstant(&_cameraTransform->pos);
+	m_lightingPipeline->SetPushConstant(&_cameraTransform->position);
 	m_renderGraph->Execute(cmdBuff, *VK_Device::Get().GetGraphicsQueue(), _uniformManager, m_frameSync->GetFrameIndex());
 
 	VK_Resource* finalResource = m_renderGraph->GetResource("LightingPass");
@@ -419,7 +419,7 @@ void VK_Render::Draw(Scene* _scene, Camera* _camera, Transform* _cameraTransform
 
 	VK_Buffer::BeginCommandBuffer(cmdBuff, 0);
 
-	m_lightingPipeline->SetPushConstant(&_cameraTransform->pos);
+	m_lightingPipeline->SetPushConstant(&_cameraTransform->position);
 	m_renderGraph->Execute(cmdBuff, *VK_Device::Get().GetGraphicsQueue(), _uniformManager, m_frameSync->GetFrameIndex());
 
 	VK_Resource* finalResource = m_renderGraph->GetResource("LightingPass");

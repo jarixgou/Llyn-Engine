@@ -112,13 +112,13 @@ void InspectorInterface::DrawTransform(EntityID _id, Transform* _transform)
 	{
 		ImGui::Text("Position : ");
 		ImGui::SameLine();
-		Utils::DrawVec3(_transform->pos, "P" + std::to_string(_id));
+		Utils::DrawVec3(_transform->position, "P" + std::to_string(_id));
 
 		ImGui::Text("Rotation : ");
 		ImGui::SameLine();
-		Vec3f rot = RadToDeg(_transform->rot.GetEuler());
+		Vec3f rot = RadToDeg(_transform->rotation.GetEuler());
 		Utils::DrawVec3(rot, "R" + std::to_string(_id));
-		_transform->rot.SetEuler(DegToRad(rot));
+		_transform->rotation.SetEuler(DegToRad(rot));
 
 		ImGui::Text("Scale    : ");
 		ImGui::SameLine();

@@ -14,24 +14,24 @@ void Camera::Update(Transform* _transform, const float& _dt)
 {
 	GLFWwindow* window = Window::Get().GetGLFWWindow();
 
-	Vec3f forward = _transform->rot * Vec3f::Forward();
-	Vec3f right = _transform->rot * Vec3f::Right();
+	Vec3f forward = _transform->rotation * Vec3f::Forward();
+	Vec3f right = _transform->rotation * Vec3f::Right();
 
 	if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
 	{
-		_transform->pos += {forward.x * m_speed* _dt, forward.y * m_speed * _dt, forward.z * m_speed * _dt};
+		_transform->position += {forward.x * m_speed* _dt, forward.y * m_speed * _dt, forward.z * m_speed * _dt};
 	}
 	if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
 	{
-		_transform->pos += {-forward.x* m_speed* _dt, -forward.y* m_speed* _dt, -forward.z* m_speed* _dt};
+		_transform->position += {-forward.x* m_speed* _dt, -forward.y* m_speed* _dt, -forward.z* m_speed* _dt};
 	}
 	if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
 	{
-		_transform->pos += {right.x* m_speed* _dt, right.y* m_speed* _dt, right.z* m_speed* _dt};
+		_transform->position += {right.x* m_speed* _dt, right.y* m_speed* _dt, right.z* m_speed* _dt};
 	}
 	if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
 	{
-		_transform->pos += {-right.x* m_speed* _dt, -right.y* m_speed* _dt, -right.z* m_speed* _dt};
+		_transform->position += {-right.x* m_speed* _dt, -right.y* m_speed* _dt, -right.z* m_speed* _dt};
 	}
 
 	if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
@@ -45,11 +45,11 @@ void Camera::Update(Transform* _transform, const float& _dt)
 
 	if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS)
 	{
-		_transform->pos += {m_up.x* m_speed* _dt, m_up.y* m_speed* _dt, m_up.z* m_speed* _dt};
+		_transform->position += {m_up.x* m_speed* _dt, m_up.y* m_speed* _dt, m_up.z* m_speed* _dt};
 	}
 	if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS)
 	{
-		_transform->pos += {-m_up.x * m_speed * _dt, -m_up.y * m_speed * _dt, -m_up.z * m_speed * _dt};
+		_transform->position += {-m_up.x * m_speed * _dt, -m_up.y * m_speed * _dt, -m_up.z * m_speed * _dt};
 	}
 
 	if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_MIDDLE) == GLFW_PRESS)
@@ -79,8 +79,8 @@ void Camera::Update(Transform* _transform, const float& _dt)
 		Quaternion qPitch;
 		qPitch.ToAngleAxis(appliedRotX, Vec3f::Right());
 
-		_transform->rot = qYaw * _transform->rot * qPitch;
-		_transform->rot.Normalize();
+		_transform->rotation = qYaw * _transform->rotation * qPitch;
+		_transform->rotation.Normalize();
 
 		glfwSetCursorPos(window, m_size.x / 2.0f, m_size.y / 2.0f);
 
@@ -98,15 +98,15 @@ void Camera::UpdateMatrices(const Transform& _transform)
 {
 	m_proj = Mat4::Perspective(DegToRad(m_fov), m_size.x / m_size.y, m_near, m_far);
 
-	Vec3f forward = _transform.rot * Vec3f::Forward();
+	Vec3f forward = _transform.rotation * Vec3f::Forward();
 
 	Vec3f target = {
-		_transform.pos.x + forward.x,
-		_transform.pos.y + forward.y,
-		_transform.pos.z + forward.z
+		_transform.position.x + forward.x,
+		_transform.position.y + forward.y,
+		_transform.position.z + forward.z
 	};
 
-	m_view = Mat4::View(_transform.pos, target, m_up);
+	m_view = Mat4::View(_transform.position, target, m_up);
 }
 
 Mat4 Camera::GetViewMatrix() const

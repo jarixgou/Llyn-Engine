@@ -239,8 +239,8 @@ void Model::ParseNode(Mesh* _rootModel, const fastgltf::Asset& _gltfAsset, size_
 			auto rot = trs.rotation;
 			auto scale = trs.scale;
 
-			transform->pos = { pos.x(), pos.y(), pos.z() };
-			transform->rot = { rot.w(), rot.x(), rot.y(), rot.z() };
+			transform->position = { pos.x(), pos.y(), pos.z() };
+			transform->rotation = { rot.w(), rot.x(), rot.y(), rot.z() };
 			transform->scale = { scale.x(), scale.y(), scale.z() };
 		},
 		[&](const fastgltf::math::fmat4x4& _mat)

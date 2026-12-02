@@ -9,8 +9,8 @@ struct Mat4;
 
 struct Transform : public IComponent
 {
-	Quaternion rot = { 1.0f, 0.0f, 0.0f, 0.0f };
-	Vec3f pos = { 0.0f, 0.0f, 0.0f };
+	Quaternion rotation = { 1.0f, 0.0f, 0.0f, 0.0f };
+	Vec3f position = { 0.0f, 0.0f, 0.0f };
 	Vec3f scale = { 1.0f, 1.0f, 1.0f };
 
 	Mat4 GetMatrix() const;

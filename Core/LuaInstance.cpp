@@ -1,6 +1,10 @@
 #include "LuaInstance.h"
 
 #include "../Math/Vector/Vec3.h"
+#include "Scene.h"
+#include "Component/Transform.h"
+#include "Entities/ECS.h"
+#include "Entities/Entity.h"
 
 LuaInstance& LuaInstance::Get()
 {
@@ -8,11 +12,38 @@ LuaInstance& LuaInstance::Get()
 	return instance;
 }
 
-void LuaInstance::Init()
+void LuaInstance::Init(Scene* _scene)
 {
 	m_state.open_libraries(sol::lib::base, sol::lib::package, sol::lib::coroutine, sol::lib::string,
 		sol::lib::table, sol::lib::math);
 
+	RegisterComponent<Transform>(_scene, m_state, "Transform",
+		"rotation", &Transform::rotation,
+		"position", &Transform::position,
+		"scale", &Transform::scale
+		);
+
+	RegisterComponent<MeshRender>(_scene, m_state, "MeshRender",
+			
+
+	);
+
+	m_state.new_usertype<Entity>("Entity",
+		"name", &Entity::name,
+		"id", &Entity::id,
+		"childs", &Entity::childs,
+		"GetComponent", [&](Entity& _entity, const std::string& _componentName, sol::this_state _state)
+		{
+			if (!m_components.contains(_componentName))
+			{
+				return sol::make_object(_state, sol::lua_nil);
+			}
+
+			return m_components[_componentName](_entity, _state);
+		}
+		);
+
+	// Define math lib in lua
 	m_state.new_usertype<Vec3f>("Vec3f",
 		sol::constructors<Vec3f(), Vec3f(float, float, float)>(),
 		"x", &Vec3f::x, "y", &Vec3f::y, "z", &Vec3f::z,

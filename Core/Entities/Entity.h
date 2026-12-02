@@ -7,6 +7,8 @@
 
 struct Entity
 {
+	static void Init(ECS* _ecs);
+
 	std::string name = DEFAULT_ENTITY_NAME;
 
 	EntityID parentID = TOMBSTONE_ENTITY;
@@ -14,6 +16,8 @@ struct Entity
 	EntityID id = TOMBSTONE_ENTITY;
 
 	std::vector<Entity> childs;
+
+
 };
 
 #endif

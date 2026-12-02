@@ -4,14 +4,14 @@ function DrawTree(entity, count)
 
 	local sameEntity = false
 	if Editor:HasSelectedEntity() then
-		if Editor.selectedEntity:GetID() == entity:GetID() then
+		if Editor.selectedEntity.id == entity.id then
 			sameEntity = true
 		end
 	end
 
 	local isOpen = Interface.Tree(entity.name, sameEntity, count)
 
-	local clicked = Interface.IsItemClicked or Interface.IsItemFocused
+	local clicked = Interface.IsItemClicked() or Interface.IsItemFocused()
 
 	if clicked then
 		Editor:SetSelectedEntity(entity)

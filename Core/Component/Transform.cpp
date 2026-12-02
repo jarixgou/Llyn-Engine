@@ -6,8 +6,8 @@ Mat4 Transform::GetMatrix() const
 {
 	Mat4 model = Mat4::Identity();
 
-	model = Mat4::Translate(model, pos);
-	model *= rot.GetMatrix();
+	model = Mat4::Translate(model, position);
+	model *= rotation.GetMatrix();
 	model = Mat4::Scale(model, scale);
 
 	return model;
@@ -17,8 +17,8 @@ Transform Transform::operator+(const Transform& _other)
 {
 	Transform transform;
 
-	transform.pos = pos + _other.pos;
-	transform.rot = rot * _other.rot;
+	transform.position = position + _other.position;
+	transform.rotation = rotation * _other.rotation;
 	transform.scale = scale + _other.scale;
 
 	return transform;
@@ -35,8 +35,8 @@ Transform Transform::operator*(const Transform& _other)
 {
 	Transform transform;
 
-	transform.pos = pos * _other.pos;
-	transform.rot = rot * _other.rot;
+	transform.position = position * _other.position;
+	transform.rotation = rotation * _other.rotation;
 	transform.scale = scale * _other.scale;
 	
 	return transform;
