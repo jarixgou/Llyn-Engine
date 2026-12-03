@@ -383,7 +383,7 @@ std::string RessourceManager::GetFilePath(const T* _resource)
 
 	RessourceHandle& resourceHandle = m_ressourcesHandle[GET_TYPE_SIGNATURE(T)];
 
-	const IRessource* resource = static_cast<IRessource*>(_resource);
+	const IRessource* resource = static_cast<const IRessource*>(_resource);
 
 	if (!resourceHandle.ressourcesKey.contains(resource->m_id))
 	{

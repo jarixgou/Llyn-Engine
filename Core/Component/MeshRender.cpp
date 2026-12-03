@@ -5,10 +5,15 @@
 
 void MeshRender::SetMaterial(const std::string& _name)
 {
-	m_materialID = RessourceManager::Get().GetRessource<Material>(_name);
+	m_material = RessourceManager::Get().GetRessource<Material>(_name);
 }
 
-Material* MeshRender::GetMaterialID() const
+void MeshRender::SetMaterial(Material* _material)
 {
-	return m_materialID;
+	m_material = _material;
+}
+
+Material* MeshRender::GetMaterial() const
+{
+	return m_material;
 }

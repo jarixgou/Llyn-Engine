@@ -128,7 +128,7 @@ void InspectorInterface::DrawTransform(EntityID _id, Transform* _transform)
 
 void InspectorInterface::DrawMeshRender(EntityID _id, MeshRender* _meshRender)
 {
-	if (ImGui::CollapsingHeader("Mesh Render"))
+	/*if (ImGui::CollapsingHeader("Mesh Render"))
 	{
 		std::vector<std::string> names = RessourceManager::Get().GetRessourcesName<Material>();
 		std::string currentName = RessourceManager::Get().GetRessourceName<Material>(_meshRender->GetMaterialID());
@@ -161,7 +161,7 @@ void InspectorInterface::DrawMeshRender(EntityID _id, MeshRender* _meshRender)
 
 			ImGui::EndCombo();
 		}
-	}
+	}*/
 }
 
 void InspectorInterface::DrawMeshFilter(EntityID _id, MeshFilter* _meshFilter)

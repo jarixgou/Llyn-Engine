@@ -519,7 +519,7 @@ void VK_Render::ParseEntites(ECS* _ecs, const Entity* _entity, Mat4 _transformMa
 		metadata.indexCount = meshFilter->indexCount;
 		metadata.indexOffset = meshFilter->indexOffset;
 		metadata.vertexOffset = meshFilter->vertexOffset;
-		metadata.materialID = meshRender->GetMaterialID();
+		metadata.materialID = meshRender->GetMaterial()->m_id;
 
 		m_metaDatas.emplace_back(metadata);
 

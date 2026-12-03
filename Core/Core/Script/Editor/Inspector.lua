@@ -36,12 +36,12 @@ local function DrawMeshRender(entity)
 	end
 
 	if Interface.CollapsingHeader("Mesh Render") then
-		local names = ResourceManager.GetResourcesName("Material")
-		local currentName = ResourceManager.GetResourceName("Material", meshRender.GetMaterialID())
+		local paths = ResourceManager.GetResourcesName("Material")
+		local currentPath = meshRender:GetMaterial().path
 
 		Interface.Text("Material : ")
 		Interface.SameLine()
-		Interface.Combo(currentName, names)
+		Interface.Combo(currentPath, paths)
 	end
 end
 
